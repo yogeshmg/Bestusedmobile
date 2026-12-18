@@ -33,7 +33,7 @@
       <button data-tool="backup"><span>⇩</span><b>Export Backup</b><small>JSON records</small></button>
       <button data-tool="restore"><span>⇧</span><b>Restore Backup</b><small>Merge records</small></button>
       <button data-tool="report"><span>▤</span><b>Print Report</b><small>Shop summary</small></button>
-      <button data-tool="pin"><span>⌘</span><b>Security PIN</b><small>Lock / unlock</small></button>
+      <button data-tool="pin"><span>⌘</span><b>Security PIN</b><small>Lock / unlock</small></button><button data-tool="license"><span>✓</span><b>Activate License</b><small>Secure server activation</small></button>
     </div>
   </section>
   <section class="disclaimer"><b>Important:</b> Browser/PWA diagnostics cannot safely claim Android-only values such as true battery health, installed packages or secure-hardware state. Those checks are marked MANUAL/N/A until a native Android layer is added.</section>
@@ -41,5 +41,5 @@
 </div>
 <div id="modal" class="modal hidden"><div class="sheet"><button id="closeModal" class="x">×</button><div id="modalBody"></div></div></div>
 <div id="lockScreen" class="lock hidden"><div class="lockbox"><div class="logo-mark big">BM</div><div class="brand darktext">BEST USED MOBILE</div><h2>App Locked</h2><p>Enter your local security PIN.</p><input id="unlockPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••••"><button id="unlockBtn" class="primary full">Unlock</button><small id="unlockMsg"></small></div></div>
-<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script><script src="app.js"></script>
 </body></html>
