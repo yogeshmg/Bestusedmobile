@@ -15,7 +15,6 @@ import javax.crypto.SecretKey
 class NativeBridge(private val activity: Activity) {
     private val alias = "best-used-mobile-evidence-v1"
 
-    init { ensureKey() }
 
     @JavascriptInterface
     fun version(): String = "android-native-1.1"
@@ -74,6 +73,7 @@ class NativeBridge(private val activity: Activity) {
     } catch (_: Exception) { false }
 
     private fun key(): SecretKey {
+        ensureKey()
         val ks = KeyStore.getInstance("AndroidKeyStore")
         ks.load(null)
         return (ks.getEntry(alias, null) as KeyStore.SecretKeyEntry).secretKey
