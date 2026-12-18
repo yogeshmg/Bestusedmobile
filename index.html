@@ -1,10 +1,45 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css"><title>BEST USED MOBILE</title></head><body>
-<div id="app"><header class="top"><div><div class="brand">BEST USED MOBILE</div><div class="tag">Buy Smart. Verify First.</div></div><button id="lockBtn" class="ghost">Lock</button></header>
-<main class="wrap"><section class="hero"><div><span class="pill">LOCAL-FIRST • OFFLINE READY</span><h1>Used Mobile Purchase & Verification</h1><p>Record seller evidence, verify IMEI, inspect the device, calculate risk and keep an auditable purchase history.</p></div><button id="newPurchase" class="primary">＋ New Purchase</button></section>
-<section class="stats"><div><b id="statTotal">0</b><span>Purchases</span></div><div><b id="statOpen">0</b><span>Review / High Risk</span></div><div><b id="statStock">0</b><span>In Stock</span></div><div><b id="statValue">₹0</b><span>Purchase Value</span></div></section>
-<section class="panel"><div class="panelhead"><div><h2>Purchase Records</h2><p>Records stay on this device unless you export a backup.</p></div><input id="search" placeholder="Search IMEI / seller / model"></div><div id="records" class="records"></div></section>
-<section class="panel"><div class="panelhead"><div><h2>Tools</h2><p>Quick controls for daily shop operations.</p></div></div><div class="tools"><button data-tool="backup">Export Backup</button><button data-tool="restore">Restore Backup</button><button data-tool="report">Print Report</button><button data-tool="pin">Set / Change PIN</button></div></section>
-</main></div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f"><meta name="description" content="Professional used smartphone purchase, inspection and evidence system">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+<title>BEST USED MOBILE • Buy Smart. Verify First.</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <div class="brand-wrap"><div class="logo-mark">BM</div><div><div class="brand">BEST USED MOBILE</div><div class="tag">Buy Smart. Verify First.</div></div></div>
+  <div class="top-actions"><span id="trialBadge" class="status-chip"></span><button id="lockBtn" class="icon-btn" title="Lock app">⌁</button></div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy"><div class="eyebrow">RETAILER COMMAND CENTER</div><h1>Buy used phones with <span>evidence, inspection & control.</span></h1><p>One clean workflow for seller verification, IMEI checks, device diagnostics, risk scoring and locked purchase records.</p><div class="hero-actions"><button id="newPurchase" class="primary">＋ New Purchase</button><button id="customerSession" class="secondary dark">▣ Customer Inspection</button></div></div>
+    <div class="hero-card"><div class="hero-icon">✓</div><b>Local-first protection</b><span>Your purchase records stay on this device by default.</span><div class="mini-line"><i></i><i></i><i></i><i></i></div></div>
+  </section>
+  <section class="kpi-grid">
+    <div class="kpi"><span>Purchases</span><b id="statTotal">0</b><small>All records</small></div>
+    <div class="kpi"><span>Needs review</span><b id="statOpen">0</b><small>Review + High risk</small></div>
+    <div class="kpi"><span>In stock</span><b id="statStock">0</b><small>Current inventory</small></div>
+    <div class="kpi"><span>Purchase value</span><b id="statValue">₹0</b><small>Total recorded</small></div>
+  </section>
+  <section class="panel">
+    <div class="panelhead"><div><div class="section-label">INVENTORY LEDGER</div><h2>Purchase Records</h2><p>Locked records create an auditable history instead of silent edits.</p></div><div class="search-wrap">⌕<input id="search" placeholder="Search model, IMEI, seller or Purchase ID"></div></div>
+    <div id="records" class="records"></div>
+  </section>
+  <section class="panel">
+    <div class="panelhead"><div><div class="section-label">DAILY TOOLS</div><h2>Operations</h2><p>Backup, restore, reports and security.</p></div></div>
+    <div class="tool-grid">
+      <button data-tool="backup"><span>⇩</span><b>Export Backup</b><small>JSON records</small></button>
+      <button data-tool="restore"><span>⇧</span><b>Restore Backup</b><small>Merge records</small></button>
+      <button data-tool="report"><span>▤</span><b>Print Report</b><small>Shop summary</small></button>
+      <button data-tool="pin"><span>⌘</span><b>Security PIN</b><small>Lock / unlock</small></button>
+    </div>
+  </section>
+  <section class="disclaimer"><b>Important:</b> Browser/PWA diagnostics cannot safely claim Android-only values such as true battery health, installed packages or secure-hardware state. Those checks are marked MANUAL/N/A until a native Android layer is added.</section>
+</main>
+</div>
 <div id="modal" class="modal hidden"><div class="sheet"><button id="closeModal" class="x">×</button><div id="modalBody"></div></div></div>
-<div id="lockScreen" class="lock hidden"><div class="lockbox"><div class="brand">BEST USED MOBILE</div><h2>App Locked</h2><p>Enter your local app PIN.</p><input id="unlockPin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN"><button id="unlockBtn" class="primary full">Unlock</button><small id="unlockMsg"></small></div></div>
-<script src="app.js"></script></body></html>
+<div id="lockScreen" class="lock hidden"><div class="lockbox"><div class="logo-mark big">BM</div><div class="brand darktext">BEST USED MOBILE</div><h2>App Locked</h2><p>Enter your local security PIN.</p><input id="unlockPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••••"><button id="unlockBtn" class="primary full">Unlock</button><small id="unlockMsg"></small></div></div>
+<script src="app.js"></script>
+</body></html>
