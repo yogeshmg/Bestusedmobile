@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEST USED MOBILE — Phone Diagnostic</title>
+<style>
+  body{font-family:system-ui,-apple-system,sans-serif;margin:0;padding:16px;background:#f5f7fb;color:#172033}
+  .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid #e4e8ef;box-shadow:0 2px 8px #0001}
+  h2{margin:0 0 4px;font-size:20px}.muted{color:#687386;font-size:13px}
+  button{padding:10px 14px;border:0;border-radius:9px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+  .btn{background:#155eef;color:#fff}.ok{background:#0a9f63;color:#fff}.bad{background:#d92d20;color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;touch-action:none}
+  .tile{height:44px;background:#e4e8ef;border-radius:8px;transition:background .15s}.tile.hit{background:#0a9f63}
+  .pill{display:inline-block;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700;background:#eef3ff;color:#155eef}
+  #colorOverlay{position:fixed;inset:0;display:none;z-index:99;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+  video{width:100%;max-height:180px;border-radius:10px;background:#111;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+  <h2>BEST USED MOBILE</h2>
+  <div class="muted" id="metaInfo">Customer Phone Diagnostic</div>
+
+  <div class="card">
+    <b>1. Touch Screen Test</b> <span class="pill" id="touchTag">PENDING</span>
+    <div class="muted">सभी 16 बॉक्स पर उँगली घुमाकर हरा करें:</div>
+    <div class="grid" id="touchGrid"></div>
+  </div>
+
+  <div class="card">
+    <b>2. Display Color Check</b> <span class="pill" id="dispTag">PENDING</span><br>
+    <button class="btn" onclick="startColors()">Check Display Colors</button>
+    <button class="ok" onclick="setRes('disp','PASS')">Clear (Pass)</button>
+    <button class="bad" onclick="setRes('disp','FAIL')">Spot/Line (Fail)</button>
+  </div>
+
+  <div class="card">
+    <b>3. Speaker & Vibration</b> <span class="pill" id="audioTag">PENDING</span><br>
+    <button class="btn" onclick="playBeep()">🔊 Play Sound</button>
+    <button class="btn" onclick="testVibe()">📳 Vibrate</button><br>
+    <button class="ok" onclick="setRes('audio','PASS')">Working (Pass)</button>
+    <button class="bad" onclick="setRes('audio','FAIL')">Issue (Fail)</button>
+  </div>
+
+  <div class="card">
+    <b>4. Camera Preview Check</b> <span class="pill" id="camTag">PENDING</span><br>
+    <button class="btn" onclick="openCam()">📷 Test Camera</button>
+    <button class="ok" onclick="setRes('cam','PASS')">Pass</button>
+    <button class="bad" onclick="setRes('cam','FAIL')">Fail</button>
+    <video id="camView" autoplay playsinline muted></video>
+  </div>
+
+  <div class="card">
+    <b>5. Buttons & Charging Port</b> <span class="pill" id="hwTag">PENDING</span><br>
+    <button class="ok" onclick="setRes('hw','PASS')">All OK (Pass)</button>
+    <button class="bad" onclick="setRes('hw','FAIL')">Fault (Fail)</button>
+  </div>
+
+  <div class="card" style="background:#eef3ff;border-color:#c9dcff">
+    <b>Final Diagnostic Result:</b>
+    <div id="finalSummary" style="margin-top:6px;font-size:15px;font-weight:700">Tests complete करें...</div>
+  </div>
+
+  <div id="colorOverlay" onclick="nextColor()">Tap Screen for Next Color</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const sid = params.get('s') || 'DEMO';
+const mod = params.get('m') || 'Phone';
+document.getElementById('metaInfo').textContent = `Session: ${sid} • Model: ${mod.replace(/_/g,' ')}`;
+const state = { touch:'MANUAL', disp:'MANUAL', audio:'MANUAL', cam:'MANUAL', hw:'MANUAL' };
+function setRes(key, val) {
+  state[key] = val;
+  const tag = document.getElementById(key + 'Tag');
+  tag.textContent = val;
+  tag.style.background = val === 'PASS' ? '#e8f8f1' : '#fff0ef';
+  tag.style.color = val === 'PASS' ? '#087a4d' : '#b42318';
+  updateSummary();
+}
+const grid = document.getElementById('touchGrid');
+for (let i = 0; i < 16; i++) { const d = document.createElement('div'); d.className = 'tile'; grid.appendChild(d); }
+function hitTile(e) {
+  const pt = e.touches ? e.touches[0] : e;
+  const el = document.elementFromPoint(pt.clientX, pt.clientY);
+  if (el && el.classList.contains('tile') && !el.classList.contains('hit')) {
+    el.classList.add('hit');
+    if (document.querySelectorAll('.tile.hit').length >= 14) setRes('touch', 'PASS');
+  }
+}
+grid.addEventListener('pointerdown', hitTile);
+grid.addEventListener('pointermove', e => { if (e.buttons) hitTile(e); });
+grid.addEventListener('touchmove', hitTile, { passive: true });
+const colors = ['#ef4444','#22c55e','#3b82f6','#ffffff','#000000']; let ci = 0;
+function startColors() { ci = 0; showColor(); }
+function showColor() {
+  const ov = document.getElementById('colorOverlay');
+  ov.style.display = 'flex'; ov.style.background = colors[ci];
+  ov.style.color = colors[ci] === '#ffffff' ? '#000' : '#fff';
+}
+function nextColor() { ci++; if (ci >= colors.length) document.getElementById('colorOverlay').style.display = 'none'; else showColor(); }
+function playBeep() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const osc = ctx.createOscillator(); osc.frequency.value = 660;
+  osc.connect(ctx.destination); osc.start(); setTimeout(() => osc.stop(), 450);
+}
+function testVibe() {
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  else alert('Vibration API इस ब्राउज़र में सपोर्ट नहीं है');
+}
+async function openCam() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    const v = document.getElementById('camView'); v.srcObject = stream; v.style.display = 'block';
+  } catch { alert('Camera permission दें'); }
+}
+function updateSummary() {
+  const vals = Object.values(state);
+  const p = vals.filter(x => x === 'PASS').length;
+  const f = vals.filter(x => x === 'FAIL').length;
+  const m = vals.filter(x => x === 'MANUAL').length;
+  document.getElementById('finalSummary').textContent = `🟢 ${p} PASS • 🔴 ${f} FAIL • 🟡 ${m} MANUAL (Session: ${sid})`;
+}
+updateSummary();
+</script>
+</body>
+</html>
