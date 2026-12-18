@@ -40,3 +40,6 @@ Business/evidence records should remain local by default. A cloud backend should
 Upload all files from this folder into the existing `Bestusedmobile` repository on the `main` branch. Replace the old files with these files. Do not create a new repository.
 
 After upload, open `index.html` through your GitHub Pages deployment (if enabled). For a true Android APK, the native Android layer described above is still required.
+
+
+<!-- GitHub write access verified by ChatGPT Codex Connector. -->
