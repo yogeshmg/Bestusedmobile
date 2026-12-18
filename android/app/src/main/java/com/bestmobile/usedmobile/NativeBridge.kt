@@ -3,7 +3,6 @@ package com.bestmobile.usedmobile
 import android.app.Activity
 import android.util.Base64
 import android.webkit.JavascriptInterface
-import androidx.activity.ComponentActivity
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import java.io.File
@@ -25,7 +24,7 @@ class NativeBridge(private val activity: Activity) {
     fun biometric(): Boolean {
         val executor: Executor = ContextCompat.getMainExecutor(activity)
         BiometricPrompt(
-            activity as ComponentActivity,
+            activity as androidx.fragment.app.FragmentActivity,
             executor,
             object : BiometricPrompt.AuthenticationCallback() {}
         ).authenticate(
